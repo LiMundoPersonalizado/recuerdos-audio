@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Recuerdo personalizado</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(145deg, #f4e8dc, #e8d3c2);
+  font-family: Georgia, serif;
+  color: #59463c;
+  text-align: center;
+}
+
+.tarjeta {
+  width: 100%;
+  max-width: 430px;
+  padding: 42px 25px;
+  border-radius: 25px;
+  background: #fffaf5;
+  box-shadow: 0 12px 35px #60452a20;
+}
+
+.marca {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #a47c62;
+}
+
+h1 {
+  font-size: 29px;
+  margin: 25px 0 12px;
+}
+
+.mensaje {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.play {
+  width: 100px;
+  height: 100px;
+  border: none;
+  border-radius: 50%;
+  background: #9b715b;
+  color: white;
+  font-size: 40px;
+  margin: 25px 0;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #9b715b55;
+}
+
+.play:active {
+  transform: scale(.96);
+}
+
+.pie {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: #a18a7c;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="tarjeta">
+
+  <div class="marca">LiMundoPersonalizado</div>
+
+  <!-- CAMBIAR: TITULO -->
+  <h1>TITULO_DEL_RECUERDO</h1>
+
+  <!-- CAMBIAR: DEDICATORIA -->
+  <p class="mensaje">
+    ESCRIBE_AQUI_LA_DEDICATORIA
+  </p>
+
+  <button class="play" id="play" aria-label="Reproducir audio">
+    ▶
+  </button>
+
+  <p id="estado">Pulsa para escuchar tu recuerdo</p>
+
+  <!-- CAMBIAR: ENLACE DEL AUDIO MP3 -->
+  <audio id="audio" preload="none">
+    <source src="URL_DEL_AUDIO_MP3" type="audio/mpeg">
+  </audio>
+
+  <div class="pie">
+    Un recuerdo único, para toda la vida ♥
+  </div>
+
+</div>
+
+<script>
+const audio = document.getElementById("audio");
+const boton = document.getElementById("play");
+const estado = document.getElementById("estado");
+
+boton.addEventListener("click", async () => {
+  if (audio.paused) {
+    try {
+      await audio.play();
+      boton.textContent = "Ⅱ";
+      estado.textContent = "Reproduciendo tu recuerdo...";
+    } catch {
+      estado.textContent = "No se pudo reproducir el audio.";
+    }
+  } else {
+    audio.pause();
+    boton.textContent = "▶";
+    estado.textContent = "Audio pausado";
+  }
+});
+
+audio.addEventListener("ended", () => {
+  boton.textContent = "▶";
+  estado.textContent = "Vuelve a escuchar tu recuerdo ♥";
+});
+
+audio.addEventListener("error", () => {
+  estado.textContent = "No se pudo cargar el audio.";
+});
+</script>
+
+</body>
+</html>
