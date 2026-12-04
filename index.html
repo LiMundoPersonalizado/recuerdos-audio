@@ -3,33 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Recuerdos de audio</title>
+  <title>Un recuerdo especial</title>
   <style>
     body {
-      font-family: Arial, sans-serif;
-      background: #f3eee8;
-      color: #333;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #f5e9df, #e9d5c5);
+      font-family: Georgia, serif;
+      color: #59483e;
       text-align: center;
-      padding: 40px 20px;
     }
-    .reproductor {
-      max-width: 400px;
-      margin: 40px auto;
-      padding: 30px 20px;
-      background: white;
-      border-radius: 18px;
-      box-shadow: 0 4px 15px #0002;
+    .tarjeta {
+      background: #fffaf5;
+      padding: 45px 25px;
+      border-radius: 22px;
+      width: 85%;
+      max-width: 420px;
+      box-shadow: 0 8px 30px #00000018;
     }
-    h1 { color: #76513c; }
-    p { line-height: 1.5; }
-    audio { width: 100%; margin-top: 20px; }
+    h1 { font-size: 28px; }
+    p { font-size: 17px; line-height: 1.6; }
+    button {
+      border: none;
+      border-radius: 50%;
+      width: 90px;
+      height: 90px;
+      font-size: 38px;
+      background: #9b715b;
+      color: white;
+      cursor: pointer;
+      margin: 25px 0;
+    }
+    button:hover { background: #79533f; }
   </style>
 </head>
 <body>
-  <div class="reproductor">
-    <h1>Recuerdos de audio</h1>
-    <p>Un recuerdo especial para escuchar y conservar.</p>
-    <p>Próximamente podrás reproducir aquí tu audio.</p>
+  <div class="tarjeta">
+    <h1>Un recuerdo especial</h1>
+    <p>Hay momentos y palabras que merecen conservarse para siempre.</p>
+
+    <button onclick="document.getElementById('audio').play()" aria-label="Reproducir audio">▶</button>
+
+    <p>Presiona para escuchar este recuerdo.</p>
+
+    <audio id="audio" controls style="width:100%">
+      <source src="https://res.cloudinary.com/hrwzq704/video/upload/v1796421937/Familia.mp3" type="audio/mpeg">
+      Tu navegador no puede reproducir este audio.
+    </audio>
   </div>
 </body>
 </html>
+
